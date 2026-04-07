@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Аэропорты Кыргызстана</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sky: #0a1628;
+        --sky2: #0e2040;
+        --sky3: #13305e;
+        --cloud: #e8f0ff;
+        --gold: #f5c518;
+        --gold2: #ffe066;
+        --teal: #00c9b1;
+        --red: #e63946;
+        --muted: #6a85b0;
+        --white: #f0f5ff;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--sky);
+        color: var(--white);
+        overflow-x: hidden;
+      }
+
+      /* ── STARS BG ── */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background: radial-gradient(
+            1px 1px at 12% 18%,
+            rgba(255, 255, 255, 0.55) 0%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 34% 55%,
+            rgba(255, 255, 255, 0.4) 0%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 56% 9%,
+            rgba(255, 255, 255, 0.5) 0%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 78% 33%,
+            rgba(255, 255, 255, 0.45) 0%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 23% 80%,
+            rgba(255, 255, 255, 0.35) 0%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 90% 70%,
+            rgba(255, 255, 255, 0.5) 0%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 47% 42%,
+            rgba(255, 255, 255, 0.4) 0%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 67% 88%,
+            rgba(255, 255, 255, 0.3) 0%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 5% 62%,
+            rgba(255, 255, 255, 0.45) 0%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 88% 14%,
+            rgba(255, 255, 255, 0.5) 0%,
+            transparent 100%
+          );
+        pointer-events: none;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 56px;
+        background: rgba(10, 22, 40, 0.93);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+      .plane-icon {
+        font-size: 1.5rem;
+        animation: flyBy 4s ease-in-out infinite;
+      }
+      @keyframes flyBy {
+        0%,
+        100% {
+          transform: translateX(0) rotate(0deg);
+        }
+        50% {
+          transform: translateX(4px) rotate(5deg);
+        }
+      }
+      .brand-text {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.4rem;
+        letter-spacing: 3px;
+        color: var(--white);
+      }
+      .brand-text span {
+        color: var(--gold);
+      }
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--gold);
+      }
+
+      /* ── HERO ── */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+        padding: 100px 24px 60px;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: radial-gradient(
+          ellipse 80% 60% at 50% 40%,
+          #0d2d70 0%,
+          var(--sky) 70%
+        );
+      }
+      /* Mountain silhouette */
+      .mountains {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 1;
+        height: 200px;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+      .hero-icon {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        animation: fadeUp 0.7s ease both;
+      }
+      .hero-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 6px;
+        text-transform: uppercase;
+        color: var(--teal);
+        margin-bottom: 16px;
+        animation: fadeUp 0.7s 0.1s ease both;
+      }
+      .hero-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(3.2rem, 9vw, 7.5rem);
+        letter-spacing: 3px;
+        line-height: 0.95;
+        animation: fadeUp 0.7s 0.2s ease both;
+      }
+      .hero-title .line2 {
+        color: var(--gold);
+        display: block;
+      }
+      .hero-sub {
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        animation: fadeUp 0.7s 0.3s ease both;
+      }
+
+      /* stats row */
+      .hero-stats {
+        margin-top: 48px;
+        display: flex;
+        gap: 0;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 4px;
+        overflow: hidden;
+        animation: fadeUp 0.7s 0.4s ease both;
+      }
+      .hero-stat {
+        padding: 20px 32px;
+        text-align: center;
+        border-right: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .hero-stat:last-child {
+        border-right: none;
+      }
+      .hero-stat-num {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2.2rem;
+        color: var(--gold);
+        line-height: 1;
+      }
+      .hero-stat-lbl {
+        font-size: 0.65rem;
+        color: var(--muted);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-top: 4px;
+      }
+
+      .scroll-down {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        color: var(--muted);
+        font-size: 0.65rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .scroll-down::after {
+        content: "";
+        width: 1px;
+        height: 44px;
+        background: linear-gradient(to bottom, var(--teal), transparent);
+        animation: pulse2 2s ease-in-out infinite;
+      }
+      @keyframes pulse2 {
+        0%,
+        100% {
+          opacity: 0.4;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ── FILTER BAR ── */
+      .filter-bar {
+        position: sticky;
+        top: 57px;
+        z-index: 100;
+        background: rgba(10, 22, 40, 0.96);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        padding: 14px 56px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .filter-lbl {
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-right: 4px;
+      }
+      .fbtn {
+        padding: 7px 18px;
+        border-radius: 2px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: transparent;
+        color: var(--muted);
+        font-family: "Inter", sans-serif;
+        font-size: 0.73rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .fbtn:hover,
+      .fbtn.active {
+        border-color: var(--teal);
+        color: var(--teal);
+        background: rgba(0, 201, 177, 0.07);
+      }
+      .fbtn.intl.active {
+        border-color: var(--gold);
+        color: var(--gold);
+        background: rgba(245, 197, 24, 0.07);
+      }
+      .fbtn.reg.active {
+        border-color: #7eb3ff;
+        color: #7eb3ff;
+        background: rgba(126, 179, 255, 0.07);
+      }
+
+      /* ── MAIN CONTENT ── */
+      .main {
+        position: relative;
+        z-index: 1;
+        max-width: 1380px;
+        margin: 0 auto;
+        padding: 64px 56px 100px;
+      }
+
+      /* section title */
+      .sec-label {
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: var(--teal);
+        margin-bottom: 8px;
+      }
+      .sec-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(1.8rem, 4vw, 3rem);
+        letter-spacing: 3px;
+        margin-bottom: 36px;
+      }
+
+      /* ── AIRPORT CARDS ── */
+      .airports-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 20px;
+        margin-bottom: 80px;
+      }
+
+      .airport-card {
+        background: linear-gradient(145deg, var(--sky2), var(--sky));
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 6px;
+        overflow: hidden;
+        transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        cursor: default;
+        position: relative;
+      }
+      .airport-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+      }
+      .airport-card.intl {
+        border-color: rgba(245, 197, 24, 0.2);
+      }
+      .airport-card.intl:hover {
+        border-color: rgba(245, 197, 24, 0.5);
+      }
+      .airport-card.regional {
+        border-color: rgba(126, 179, 255, 0.12);
+      }
+      .airport-card.regional:hover {
+        border-color: rgba(126, 179, 255, 0.4);
+      }
+
+      /* runway accent top */
+      .runway-bar {
+        height: 3px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--gold) 0px,
+          var(--gold) 20px,
+          transparent 20px,
+          transparent 30px
+        );
+      }
+      .airport-card.regional .runway-bar {
+        background: repeating-linear-gradient(
+          90deg,
+          #7eb3ff 0px,
+          #7eb3ff 20px,
+          transparent 20px,
+          transparent 30px
+        );
+      }
+
+      .card-head {
+        padding: 22px 24px 16px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .card-head-left {
+        flex: 1;
+      }
+      .card-type-badge {
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 2px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .badge-intl {
+        background: rgba(245, 197, 24, 0.15);
+        color: var(--gold);
+        border: 1px solid rgba(245, 197, 24, 0.3);
+      }
+      .badge-reg {
+        background: rgba(126, 179, 255, 0.1);
+        color: #7eb3ff;
+        border: 1px solid rgba(126, 179, 255, 0.25);
+      }
+
+      .card-name {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+        line-height: 1.1;
+      }
+      .card-city {
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin-top: 4px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .iata-big {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2.6rem;
+        letter-spacing: 4px;
+        line-height: 1;
+        color: rgba(255, 255, 255, 0.08);
+        position: absolute;
+        right: 16px;
+        bottom: 10px;
+      }
+
+      .card-body {
+        padding: 16px 24px 20px;
+        position: relative;
+      }
+
+      .card-desc {
+        font-size: 0.82rem;
+        color: var(--muted);
+        line-height: 1.7;
+        margin-bottom: 16px;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .info-item {
+      }
+      .info-lbl {
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 3px;
+      }
+      .info-val {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--white);
+      }
+      .info-val.code {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1rem;
+        letter-spacing: 3px;
+        color: var(--gold);
+      }
+      .info-val.code.blue {
+        color: #7eb3ff;
+      }
+
+      .card-tags {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .ctag {
+        font-size: 0.62rem;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 2px;
+      }
+      .ctag-green {
+        background: rgba(0, 201, 177, 0.1);
+        color: var(--teal);
+        border: 1px solid rgba(0, 201, 177, 0.25);
+      }
+      .ctag-yellow {
+        background: rgba(245, 197, 24, 0.1);
+        color: var(--gold);
+        border: 1px solid rgba(245, 197, 24, 0.2);
+      }
+      .ctag-blue {
+        background: rgba(126, 179, 255, 0.1);
+        color: #7eb3ff;
+        border: 1px solid rgba(126, 179, 255, 0.2);
+      }
+      .ctag-red {
+        background: rgba(230, 57, 70, 0.1);
+        color: #ff6b76;
+        border: 1px solid rgba(230, 57, 70, 0.2);
+      }
+      .ctag-muted {
+        background: rgba(106, 133, 176, 0.1);
+        color: var(--muted);
+        border: 1px solid rgba(106, 133, 176, 0.15);
+      }
+
+      /* ── MAP SECTION ── */
+      .map-section {
+        background: var(--sky2);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 6px;
+        padding: 40px;
+        margin-bottom: 80px;
+        position: relative;
+        overflow: hidden;
+      }
+      .map-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at 60% 50%,
+          rgba(0, 201, 177, 0.04),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .kg-map-wrap {
+        position: relative;
+        margin-top: 36px;
+      }
+      .kg-svg {
+        width: 100%;
+        max-width: 800px;
+        display: block;
+        margin: 0 auto;
+      }
+      .map-dot {
+        cursor: pointer;
+        transition: r 0.2s;
+      }
+      .map-dot:hover circle {
+        r: 10;
+      }
+      .map-legend {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 24px;
+        justify-content: center;
+      }
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+      .legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      /* ── AIRLINES SECTION ── */
+      .airlines-section {
+        margin-bottom: 80px;
+      }
+      .airlines-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 14px;
+        margin-top: 8px;
+      }
+      .airline-card {
+        background: var(--sky2);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 4px;
+        padding: 18px 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        transition: border-color 0.2s;
+      }
+      .airline-card:hover {
+        border-color: rgba(0, 201, 177, 0.3);
+      }
+      .airline-icon {
+        font-size: 1.6rem;
+        flex-shrink: 0;
+      }
+      .airline-name {
+        font-size: 0.85rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      .airline-country {
+        font-size: 0.7rem;
+        color: var(--muted);
+      }
+
+      /* ── TIPS ── */
+      .tips-section {
+        margin-bottom: 40px;
+      }
+      .tips-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 14px;
+        margin-top: 8px;
+      }
+      .tip-card {
+        background: var(--sky2);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 4px;
+        padding: 22px;
+        transition: border-color 0.2s;
+      }
+      .tip-card:hover {
+        border-color: rgba(245, 197, 24, 0.25);
+      }
+      .tip-icon {
+        font-size: 1.8rem;
+        margin-bottom: 12px;
+      }
+      .tip-title {
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin-bottom: 6px;
+      }
+      .tip-text {
+        font-size: 0.8rem;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      /* ── DIVIDER ── */
+      hr.line {
+        border: none;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          rgba(255, 255, 255, 0.08),
+          transparent
+        );
+        margin: 0 0 64px;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: #060f1e;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 40px 56px 28px;
+      }
+      .footer-inner {
+        max-width: 1380px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .footer-brand {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.2rem;
+        letter-spacing: 3px;
+      }
+      .footer-brand span {
+        color: var(--gold);
+      }
+      .footer-copy {
+        font-size: 0.72rem;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .footer-meta {
+        font-size: 0.72rem;
+        color: var(--muted);
+        text-align: right;
+      }
+
+      /* ── REVEAL ── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.55s, transform 0.55s;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 900px) {
+        nav {
+          padding: 15px 20px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .filter-bar {
+          padding: 12px 20px;
+        }
+        .main {
+          padding: 48px 20px 80px;
+        }
+        .hero-stats {
+          flex-direction: column;
+        }
+        .hero-stat {
+          border-right: none;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .hero-stat:last-child {
+          border-bottom: none;
+        }
+        footer {
+          padding: 36px 20px 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── NAV ── -->
+    <nav>
+      <a class="nav-brand" href="#">
+        <span class="plane-icon">✈</span>
+        <div class="brand-text">АЭРОПОРТЫ <span>КЫРГЫЗСТАНА</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#airports">Аэропорты</a></li>
+        <li><a href="#map">Карта</a></li>
+        <li><a href="#airlines">Авиакомпании</a></li>
+        <li><a href="#tips">Советы</a></li>
+      </ul>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+
+      <!-- SVG mountains -->
+      <svg
+        class="mountains"
+        viewBox="0 0 1440 200"
+        preserveAspectRatio="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <polygon
+          points="0,200 200,40 380,120 520,10 680,90 800,30 950,110 1100,20 1280,80 1440,35 1440,200"
+          fill="#0b1e3c"
+          opacity=".8"
+        />
+        <polygon
+          points="0,200 150,80 300,140 440,60 600,130 720,50 880,120 1020,45 1180,100 1340,55 1440,70 1440,200"
+          fill="#0a1828"
+          opacity=".9"
+        />
+        <!-- snow caps -->
+        <polygon points="510,10 540,28 490,28" fill="rgba(240,245,255,.45)" />
+        <polygon points="800,30 828,50 772,50" fill="rgba(240,245,255,.4)" />
+        <polygon points="1100,20 1128,40 1072,40" fill="rgba(240,245,255,.5)" />
+      </svg>
+
+      <div class="hero-content">
+        <div class="hero-icon">✈</div>
+        <p class="hero-label">
+          Гражданская авиация · ОАО «Аэропорты Кыргызстана»
+        </p>
+        <h1 class="hero-title">
+          АЭРОПОРТЫ<br />
+          <span class="line2">КЫРГЫЗСТАНА</span>
+        </h1>
+        <p class="hero-sub">Полный справочник воздушных ворот страны · GMT+6</p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-num">11</div>
+            <div class="hero-stat-lbl">Аэропортов</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">5</div>
+            <div class="hero-stat-lbl">Международных</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">6</div>
+            <div class="hero-stat-lbl">Региональных</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">FRU</div>
+            <div class="hero-stat-lbl">Главный хаб</div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-down">Прокрутите вниз</div>
+    </section>
+
+    <!-- ── FILTER BAR ── -->
+    <div class="filter-bar" id="airports">
+      <span class="filter-lbl">Показать:</span>
+      <button class="fbtn active" onclick="filterAirports('all',this)">
+        Все
+      </button>
+      <button class="fbtn intl" onclick="filterAirports('intl',this)">
+        ✈ Международные
+      </button>
+      <button class="fbtn reg" onclick="filterAirports('reg',this)">
+        🛬 Региональные
+      </button>
+    </div>
+
+    <!-- ── MAIN ── -->
+    <div class="main">
+      <!-- SECTION LABEL -->
+      <div style="margin-bottom: 36px">
+        <p class="sec-label">ОАО «Аэропорты Кыргызстана»</p>
+        <h2 class="sec-title">ВСЕ АЭРОПОРТЫ СТРАНЫ</h2>
+      </div>
+
+      <div class="airports-grid" id="grid">
+        <!-- ════ 1. МАНАС ════ -->
+        <div class="airport-card intl reveal" data-type="intl">
+          <div class="runway-bar"></div>
+          <div class="card-head">
+            <div class="card-head-left">
+              <div class="card-name">Манас</div>
+              <div class="card-city">📍 Бишкек · Чуйская область</div>
+            </div>
+            <span class="card-type-badge badge-intl">🌍 Международный</span>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">
+              Главный аэропорт Кыргызстана, расположен в 25 км к северо-западу
+              от Бишкека. Назван в честь героя кыргызского эпоса. Крупнейший
+              авиационный хаб страны.
+            </p>
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="info-lbl">ИАТА</div>
+                <div class="info-val code">FRU</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">ИКАО</div>
+                <div class="info-val code">UAFM</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Высота</div>
+                <div class="info-val">634 м н.у.м.</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">ВПП</div>
+                <div class="info-val">4200 × 60 м</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Открыт</div>
+                <div class="info-val">1974</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Телефон</div>
+                <div class="info-val">+996 312 693 220</div>
+              </div>
+            </div>
+            <div class="card-tags">
+              <span class="ctag ctag-green">Хаб страны</span>
+              <span class="ctag ctag-yellow">Пассажирский</span>
+              <span class="ctag ctag-blue">Грузовой</span>
+            </div>
+            <div class="iata-big">FRU</div>
+          </div>
+        </div>
+
+        <!-- ════ 2. ОШ ════ -->
+        <div class="airport-card intl reveal" data-type="intl">
+          <div class="runway-bar"></div>
+          <div class="card-head">
+            <div class="card-head-left">
+              <div class="card-name">Ош</div>
+              <div class="card-city">📍 Ош · Ошская область</div>
+            </div>
+            <span class="card-type-badge badge-intl">🌍 Международный</span>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">
+              Второй по величине аэропорт Кыргызстана и главные воздушные ворота
+              юга страны. Обслуживает рейсы в Россию, Турцию и другие страны.
+              Город Ош — вторая столица.
+            </p>
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="info-lbl">ИАТА</div>
+                <div class="info-val code">OSS</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">ИКАО</div>
+                <div class="info-val code">UAFO</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Высота</div>
+                <div class="info-val">908 м н.у.м.</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">ВПП</div>
+                <div class="info-val">2700 × 45 м</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Телефон</div>
+                <div class="info-val">+996 322 290 016</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Регион</div>
+                <div class="info-val">Юг КР</div>
+              </div>
+            </div>
+            <div class="card-tags">
+              <span class="ctag ctag-green">Юг страны</span>
+              <span class="ctag ctag-yellow">Прямые рейсы в РФ</span>
+            </div>
+            <div class="iata-big">OSS</div>
+          </div>
+        </div>
+
+        <!-- ════ 3. ИССЫК-КУЛЬ ════ -->
+        <div class="airport-card intl reveal" data-type="intl">
+          <div class="runway-bar"></div>
+          <div class="card-head">
+            <div class="card-head-left">
+              <div class="card-name">Иссык-Куль</div>
+              <div class="card-city">📍 Тамчы · Иссык-Кульская область</div>
+            </div>
+            <span class="card-type-badge badge-intl">🌍 Международный</span>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">
+              Расположен в 35 км западнее Чолпон-Аты на северном берегу озера
+              Иссык-Куль. Обслуживает курортный регион — «Жемчужину Центральной
+              Азии». Активен в летний сезон.
+            </p>
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="info-lbl">ИАТА</div>
+                <div class="info-val code">IKU</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">ИКАО</div>
+                <div class="info-val code">UCFL</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Высота</div>
+                <div class="info-val">1580 м н.у.м.</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Телефон</div>
+                <div class="info-val">+996 394 372 216</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Регион</div>
+                <div class="info-val">Иссык-Куль</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Озеро</div>
+                <div class="info-val">Иссык-Куль</div>
+              </div>
+            </div>
+            <div class="card-tags">
+              <span class="ctag ctag-blue">Курортный</span>
+              <span class="ctag ctag-green">Летний сезон</span>
+            </div>
+            <div class="iata-big">IKU</div>
+          </div>
+        </div>
+
+        <!-- ════ 4. БАТКЕН ════ -->
+        <div class="airport-card intl reveal" data-type="intl">
+          <div class="runway-bar"></div>
+          <div class="card-head">
+            <div class="card-head-left">
+              <div class="card-name">Баткен</div>
+              <div class="card-city">📍 Баткен · Баткенская область</div>
+            </div>
+            <span class="card-type-badge badge-intl">🌍 Международный</span>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">
+              Расположен в 1 км к юго-востоку от посёлка Баткен. Обслуживает
+              юго-западный регион страны — Баткенскую область, граничащую с
+              Таджикистаном и Узбекистаном.
+            </p>
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="info-lbl">ИКАО</div>
+                <div class="info-val code">UAFB</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Регион</div>
+                <div class="info-val">Баткенская обл.</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Телефон</div>
+                <div class="info-val">+996 3622 505 24</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Граница</div>
+                <div class="info-val">Таджикистан</div>
+              </div>
+            </div>
+            <div class="card-tags">
+              <span class="ctag ctag-muted">Юго-запад</span>
+              <span class="ctag ctag-yellow">Приграничный</span>
+            </div>
+            <div class="iata-big">BTK</div>
+          </div>
+        </div>
+
+        <!-- ════ 5. ДЖАЛАЛ-АБАД ════ -->
+        <div class="airport-card intl reveal" data-type="intl">
+          <div class="runway-bar"></div>
+          <div class="card-head">
+            <div class="card-head-left">
+              <div class="card-name">Джалал-Абад</div>
+              <div class="card-city">
+                📍 Джалал-Абад · Джалал-Абадская область
+              </div>
+            </div>
+            <span class="card-type-badge badge-intl">🌍 Международный</span>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">
+              Обслуживает третий по величине город Кыргызстана и всю
+              Джалал-Абадскую область. Ворота в лечебные курорты — Джалал-Абад
+              известен своими минеральными источниками.
+            </p>
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="info-lbl">ИКАО</div>
+                <div class="info-val code">UAFJ</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">ИАТА</div>
+                <div class="info-val code">DZN</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Высота</div>
+                <div class="info-val">763 м н.у.м.</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Регион</div>
+                <div class="info-val">Запад КР</div>
+              </div>
+            </div>
+            <div class="card-tags">
+              <span class="ctag ctag-green">Центральный запад</span>
+              <span class="ctag ctag-blue">Курорт</span>
+            </div>
+            <div class="iata-big">DZN</div>
+          </div>
+        </div>
+
+        <!-- ════ 6. КАРАКОЛ ════ -->
+        <div class="airport-card regional reveal" data-type="reg">
+          <div class="runway-bar"></div>
+          <div class="card-head">
+            <div class="card-head-left">
+              <div class="card-name">Каракол</div>
+              <div class="card-city">📍 Каракол · Иссык-Кульская область</div>
+            </div>
+            <span class="card-type-badge badge-reg">🛬 Региональный</span>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">
+              Расположен в 2.5 км к северо-востоку от Каракола. Обслуживает
+              восточную часть Иссык-Кульской области и туристические маршруты к
+              горным пикам Тянь-Шаня.
+            </p>
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="info-lbl">ИКАО</div>
+                <div class="info-val code blue">UCFP</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Регион</div>
+                <div class="info-val">Иссык-Куль</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Высота</div>
+                <div class="info-val">1758 м н.у.м.</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Рядом</div>
+                <div class="info-val">Тянь-Шань</div>
+              </div>
+            </div>
+            <div class="card-tags">
+              <span class="ctag ctag-blue">Горный туризм</span>
+              <span class="ctag ctag-muted">Восток страны</span>
+            </div>
+            <div class="iata-big">KAR</div>
+          </div>
+        </div>
+
+        <!-- ════ 7. НАРЫН ════ -->
+        <div class="airport-card regional reveal" data-type="reg">
+          <div class="runway-bar"></div>
+          <div class="card-head">
+            <div class="card-head-left">
+              <div class="card-name">Нарын</div>
+              <div class="card-city">📍 Нарын · Нарынская область</div>
+            </div>
+            <span class="card-type-badge badge-reg">🛬 Региональный</span>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">
+              Аэропорт высокогорного Нарына — административного центра Нарынской
+              области. Расположен в сердце горной системы Тянь-Шань на высоте
+              более 2000 м над уровнем моря.
+            </p>
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="info-lbl">ИКАО</div>
+                <div class="info-val code blue">UAFN</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Высота</div>
+                <div class="info-val">~2000 м н.у.м.</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Регион</div>
+                <div class="info-val">Нарынская обл.</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Горы</div>
+                <div class="info-val">Тянь-Шань</div>
+              </div>
+            </div>
+            <div class="card-tags">
+              <span class="ctag ctag-blue">Высокогорный</span>
+              <span class="ctag ctag-muted">Центр страны</span>
+            </div>
+            <div class="iata-big">NYR</div>
+          </div>
+        </div>
+
+        <!-- ════ 8. ТАЛАС ════ -->
+        <div class="airport-card regional reveal" data-type="reg">
+          <div class="runway-bar"></div>
+          <div class="card-head">
+            <div class="card-head-left">
+              <div class="card-name">Талас</div>
+              <div class="card-city">📍 Талас · Таласская область</div>
+            </div>
+            <span class="card-type-badge badge-reg">🛬 Региональный</span>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">
+              Аэропорт Таласа — города, знаменитого Таласской битвой 751 года.
+              Обслуживает северо-западную Таласскую область и историческую
+              долину реки Талас.
+            </p>
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="info-lbl">ИКАО</div>
+                <div class="info-val code blue">UAFT</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Регион</div>
+                <div class="info-val">Таласская обл.</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">История</div>
+                <div class="info-val">Битва 751 г.</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Сторона</div>
+                <div class="info-val">Северо-запад</div>
+              </div>
+            </div>
+            <div class="card-tags">
+              <span class="ctag ctag-muted">Северо-запад</span>
+              <span class="ctag ctag-blue">История</span>
+            </div>
+            <div class="iata-big">TLS</div>
+          </div>
+        </div>
+
+        <!-- ════ 9. ИСФАНА ════ -->
+        <div class="airport-card regional reveal" data-type="reg">
+          <div class="runway-bar"></div>
+          <div class="card-head">
+            <div class="card-head-left">
+              <div class="card-name">Исфана</div>
+              <div class="card-city">📍 Исфана · Баткенская область</div>
+            </div>
+            <span class="card-type-badge badge-reg">🛬 Региональный</span>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">
+              Небольшой региональный аэропорт в Исфане. Обслуживает западную
+              часть Баткенской области — эксклавный регион, окружённый
+              территорией Таджикистана.
+            </p>
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="info-lbl">ИКАО</div>
+                <div class="info-val code blue">UAFI</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Регион</div>
+                <div class="info-val">Баткенская обл.</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Особенность</div>
+                <div class="info-val">Эксклав</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Граница</div>
+                <div class="info-val">Таджикистан</div>
+              </div>
+            </div>
+            <div class="card-tags">
+              <span class="ctag ctag-red">Эксклав</span>
+              <span class="ctag ctag-muted">Баткен</span>
+            </div>
+            <div class="iata-big">IFN</div>
+          </div>
+        </div>
+
+        <!-- ════ 10. КЕРБЕН ════ -->
+        <div class="airport-card regional reveal" data-type="reg">
+          <div class="runway-bar"></div>
+          <div class="card-head">
+            <div class="card-head-left">
+              <div class="card-name">Кербен</div>
+              <div class="card-city">📍 Кербен · Джалал-Абадская область</div>
+            </div>
+            <span class="card-type-badge badge-reg">🛬 Региональный</span>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">
+              Аэропорт Кербена обслуживает Аксыйский район Джалал-Абадской
+              области. Небольшой, но важный аэропорт для связи отдалённых горных
+              районов с остальной страной.
+            </p>
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="info-lbl">ИКАО</div>
+                <div class="info-val code blue">UAFK</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Регион</div>
+                <div class="info-val">Джалал-Абад</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Район</div>
+                <div class="info-val">Аксыйский</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Тип</div>
+                <div class="info-val">Малый</div>
+              </div>
+            </div>
+            <div class="card-tags">
+              <span class="ctag ctag-muted">Отдалённый</span>
+              <span class="ctag ctag-blue">Аксыйский р-н</span>
+            </div>
+            <div class="iata-big">KEB</div>
+          </div>
+        </div>
+
+        <!-- ════ 11. ЧОЛПОН-АТА ════ -->
+        <div class="airport-card regional reveal" data-type="reg">
+          <div class="runway-bar"></div>
+          <div class="card-head">
+            <div class="card-head-left">
+              <div class="card-name">Чолпон-Ата</div>
+              <div class="card-city">
+                📍 Чолпон-Ата · Иссык-Кульская область
+              </div>
+            </div>
+            <span class="card-type-badge badge-reg">🛬 Региональный</span>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">
+              Старый аэропорт курортной Чолпон-Аты на берегу Иссык-Куля. После
+              открытия международного аэропорта Иссык-Куль в Тамчы используется
+              для малой авиации и вертолётных рейсов.
+            </p>
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="info-lbl">ИКАО</div>
+                <div class="info-val code blue">UCFC</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Регион</div>
+                <div class="info-val">Иссык-Куль</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Побережье</div>
+                <div class="info-val">Иссык-Куль</div>
+              </div>
+              <div class="info-item">
+                <div class="info-lbl">Вид</div>
+                <div class="info-val">Малая авиация</div>
+              </div>
+            </div>
+            <div class="card-tags">
+              <span class="ctag ctag-blue">Курортный</span>
+              <span class="ctag ctag-muted">Малая авиация</span>
+            </div>
+            <div class="iata-big">CPA</div>
+          </div>
+        </div>
+      </div>
+      <!-- /grid -->
+
+      <hr class="line" />
+
+      <!-- ── MAP SECTION ── -->
+      <div class="map-section" id="map">
+        <p class="sec-label">Расположение</p>
+        <h2 class="sec-title">КАРТА АЭРОПОРТОВ</h2>
+        <div class="kg-map-wrap">
+          <!-- Stylized KG map with airport dots -->
+          <svg
+            class="kg-svg"
+            viewBox="0 0 800 340"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                <feMerge>
+                  <feMergeNode in="coloredBlur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Kyrgyzstan silhouette (simplified) -->
+            <path
+              d="M60,120 L110,80 L170,70 L230,90 L280,70 L340,60 L400,75 L450,65 L510,80 L560,70 L620,85 L680,75 L740,90 L760,110 L750,140 L700,160 L660,180 L620,200 L580,220 L540,240 L500,260 L460,250 L420,270 L380,260 L340,280 L300,260 L260,270 L220,250 L180,260 L140,240 L100,200 L70,170 Z"
+              fill="rgba(14,32,64,.6)"
+              stroke="rgba(255,255,255,.12)"
+              stroke-width="1.5"
+            />
+
+            <!-- Grid lines -->
+            <line
+              x1="0"
+              y1="170"
+              x2="800"
+              y2="170"
+              stroke="rgba(255,255,255,.04)"
+              stroke-width="1"
+            />
+            <line
+              x1="400"
+              y1="0"
+              x2="400"
+              y2="340"
+              stroke="rgba(255,255,255,.04)"
+              stroke-width="1"
+            />
+
+            <!-- МАНАС - Бишкек (top-left area) -->
+            <g class="map-dot" filter="url(#glow)">
+              <circle
+                cx="200"
+                cy="115"
+                r="12"
+                fill="rgba(245,197,24,.2)"
+                stroke="#f5c518"
+                stroke-width="2"
+              />
+              <circle cx="200" cy="115" r="5" fill="#f5c518" />
+              <text
+                x="215"
+                y="108"
+                font-family="'Bebas Neue',sans-serif"
+                font-size="13"
+                fill="#f5c518"
+                letter-spacing="1"
+              >
+                МАНАС
+              </text>
+              <text
+                x="215"
+                y="122"
+                font-family="'Inter',sans-serif"
+                font-size="9"
+                fill="rgba(245,197,24,.6)"
+              >
+                FRU · Бишкек
+              </text>
+            </g>
+
+            <!-- ОШ (bottom-left) -->
+            <g class="map-dot" filter="url(#glow)">
+              <circle
+                cx="260"
+                cy="250"
+                r="10"
+                fill="rgba(245,197,24,.2)"
+                stroke="#f5c518"
+                stroke-width="2"
+              />
+              <circle cx="260" cy="250" r="4" fill="#f5c518" />
+              <text
+                x="275"
+                y="248"
+                font-family="'Bebas Neue',sans-serif"
+                font-size="12"
+                fill="#f5c518"
+                letter-spacing="1"
+              >
+                ОШ
+              </text>
+              <text
+                x="275"
+                y="260"
+                font-family="'Inter',sans-serif"
+                font-size="9"
+                fill="rgba(245,197,24,.6)"
+              >
+                OSS
+              </text>
+            </g>
+
+            <!-- ИССЫК-КУЛЬ / Тамчы -->
+            <g class="map-dot" filter="url(#glow)">
+              <circle
+                cx="470"
+                cy="130"
+                r="10"
+                fill="rgba(245,197,24,.2)"
+                stroke="#f5c518"
+                stroke-width="2"
+              />
+              <circle cx="470" cy="130" r="4" fill="#f5c518" />
+              <text
+                x="485"
+                y="128"
+                font-family="'Bebas Neue',sans-serif"
+                font-size="11"
+                fill="#f5c518"
+                letter-spacing="1"
+              >
+                ИССЫК-КУЛЬ
+              </text>
+              <text
+                x="485"
+                y="141"
+                font-family="'Inter',sans-serif"
+                font-size="9"
+                fill="rgba(245,197,24,.6)"
+              >
+                IKU · Тамчы
+              </text>
+            </g>
+
+            <!-- БАТКЕН (far south-west) -->
+            <g class="map-dot" filter="url(#glow)">
+              <circle
+                cx="140"
+                cy="265"
+                r="9"
+                fill="rgba(245,197,24,.15)"
+                stroke="#f5c518"
+                stroke-width="1.5"
+              />
+              <circle cx="140" cy="265" r="4" fill="#f5c518" />
+              <text
+                x="155"
+                y="263"
+                font-family="'Bebas Neue',sans-serif"
+                font-size="11"
+                fill="#f5c518"
+                letter-spacing="1"
+              >
+                БАТКЕН
+              </text>
+              <text
+                x="155"
+                y="275"
+                font-family="'Inter',sans-serif"
+                font-size="9"
+                fill="rgba(245,197,24,.5)"
+              >
+                UAFB
+              </text>
+            </g>
+
+            <!-- ДЖАЛАЛ-АБАД -->
+            <g class="map-dot" filter="url(#glow)">
+              <circle
+                cx="330"
+                cy="235"
+                r="10"
+                fill="rgba(245,197,24,.15)"
+                stroke="#f5c518"
+                stroke-width="1.5"
+              />
+              <circle cx="330" cy="235" r="4" fill="#f5c518" />
+              <text
+                x="345"
+                y="230"
+                font-family="'Bebas Neue',sans-serif"
+                font-size="10"
+                fill="#f5c518"
+                letter-spacing="1"
+              >
+                ДЖ-АБАД
+              </text>
+              <text
+                x="345"
+                y="242"
+                font-family="'Inter',sans-serif"
+                font-size="9"
+                fill="rgba(245,197,24,.5)"
+              >
+                UAFJ
+              </text>
+            </g>
+
+            <!-- КАРАКОЛ (east Issyk-Kul) -->
+            <g class="map-dot" filter="url(#glow)">
+              <circle
+                cx="600"
+                cy="155"
+                r="8"
+                fill="rgba(126,179,255,.15)"
+                stroke="#7eb3ff"
+                stroke-width="1.5"
+              />
+              <circle cx="600" cy="155" r="3.5" fill="#7eb3ff" />
+              <text
+                x="612"
+                y="153"
+                font-family="'Bebas Neue',sans-serif"
+                font-size="10"
+                fill="#7eb3ff"
+                letter-spacing="1"
+              >
+                КАРАКОЛ
+              </text>
+              <text
+                x="612"
+                y="164"
+                font-family="'Inter',sans-serif"
+                font-size="9"
+                fill="rgba(126,179,255,.55)"
+              >
+                UCFP
+              </text>
+            </g>
+
+            <!-- НАРЫН (center) -->
+            <g class="map-dot" filter="url(#glow)">
+              <circle
+                cx="450"
+                cy="195"
+                r="8"
+                fill="rgba(126,179,255,.12)"
+                stroke="#7eb3ff"
+                stroke-width="1.5"
+              />
+              <circle cx="450" cy="195" r="3.5" fill="#7eb3ff" />
+              <text
+                x="462"
+                y="193"
+                font-family="'Bebas Neue',sans-serif"
+                font-size="10"
+                fill="#7eb3ff"
+                letter-spacing="1"
+              >
+                НАРЫН
+              </text>
+              <text
+                x="462"
+                y="204"
+                font-family="'Inter',sans-serif"
+                font-size="9"
+                fill="rgba(126,179,255,.5)"
+              >
+                UAFN
+              </text>
+            </g>
+
+            <!-- ТАЛАС (north-west) -->
+            <g class="map-dot" filter="url(#glow)">
+              <circle
+                cx="155"
+                cy="140"
+                r="7"
+                fill="rgba(126,179,255,.12)"
+                stroke="#7eb3ff"
+                stroke-width="1.5"
+              />
+              <circle cx="155" cy="140" r="3" fill="#7eb3ff" />
+              <text
+                x="105"
+                y="138"
+                font-family="'Bebas Neue',sans-serif"
+                font-size="10"
+                fill="#7eb3ff"
+                letter-spacing="1"
+                text-anchor="end"
+              >
+                ТАЛАС
+              </text>
+            </g>
+
+            <!-- ИСФАНА -->
+            <g class="map-dot" filter="url(#glow)">
+              <circle
+                cx="95"
+                cy="240"
+                r="7"
+                fill="rgba(126,179,255,.12)"
+                stroke="#7eb3ff"
+                stroke-width="1.5"
+              />
+              <circle cx="95" cy="240" r="3" fill="#7eb3ff" />
+              <text
+                x="82"
+                y="238"
+                font-family="'Bebas Neue',sans-serif"
+                font-size="9"
+                fill="#7eb3ff"
+                letter-spacing="1"
+                text-anchor="end"
+              >
+                ИСФАНА
+              </text>
+            </g>
+
+            <!-- Issyk-Kul lake outline -->
+            <ellipse
+              cx="510"
+              cy="145"
+              rx="110"
+              ry="35"
+              fill="rgba(0,120,220,.15)"
+              stroke="rgba(100,180,255,.2)"
+              stroke-width="1"
+            />
+            <text
+              x="510"
+              y="148"
+              font-family="'Inter',sans-serif"
+              font-size="9"
+              fill="rgba(100,180,255,.5)"
+              text-anchor="middle"
+            >
+              оз. Иссык-Куль
+            </text>
+
+            <!-- Compass -->
+            <text
+              x="740"
+              y="30"
+              font-family="'Bebas Neue',sans-serif"
+              font-size="14"
+              fill="rgba(255,255,255,.3)"
+              text-anchor="middle"
+            >
+              N
+            </text>
+            <line
+              x1="740"
+              y1="35"
+              x2="740"
+              y2="50"
+              stroke="rgba(255,255,255,.2)"
+              stroke-width="1"
+            />
+            <line
+              x1="735"
+              y1="43"
+              x2="745"
+              y2="43"
+              stroke="rgba(255,255,255,.2)"
+              stroke-width="1"
+            />
+          </svg>
+        </div>
+        <div class="map-legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background: #f5c518"></div>
+            Международный аэропорт
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background: #7eb3ff"></div>
+            Региональный аэропорт
+          </div>
+        </div>
+      </div>
+
+      <hr class="line" />
+
+      <!-- ── AIRLINES ── -->
+      <div class="airlines-section" id="airlines">
+        <p class="sec-label">Воздушный транспорт</p>
+        <h2 class="sec-title">АВИАКОМПАНИИ</h2>
+        <div class="airlines-grid">
+          <div class="airline-card reveal">
+            <div class="airline-icon">🇰🇬</div>
+            <div>
+              <div class="airline-name">Air Manas</div>
+              <div class="airline-country">Кыргызстан</div>
+            </div>
+          </div>
+          <div class="airline-card reveal">
+            <div class="airline-icon">🇰🇬</div>
+            <div>
+              <div class="airline-name">Avia Traffic Company</div>
+              <div class="airline-country">Кыргызстан</div>
+            </div>
+          </div>
+          <div class="airline-card reveal">
+            <div class="airline-icon">🇷🇺</div>
+            <div>
+              <div class="airline-name">Аэрофлот</div>
+              <div class="airline-country">Россия</div>
+            </div>
+          </div>
+          <div class="airline-card reveal">
+            <div class="airline-icon">🇷🇺</div>
+            <div>
+              <div class="airline-name">S7 Airlines</div>
+              <div class="airline-country">Россия</div>
+            </div>
+          </div>
+          <div class="airline-card reveal">
+            <div class="airline-icon">🇹🇷</div>
+            <div>
+              <div class="airline-name">Turkish Airlines</div>
+              <div class="airline-country">Турция</div>
+            </div>
+          </div>
+          <div class="airline-card reveal">
+            <div class="airline-icon">🇰🇿</div>
+            <div>
+              <div class="airline-name">Air Astana</div>
+              <div class="airline-country">Казахстан</div>
+            </div>
+          </div>
+          <div class="airline-card reveal">
+            <div class="airline-icon">🇺🇿</div>
+            <div>
+              <div class="airline-name">Uzbekistan Airways</div>
+              <div class="airline-country">Узбекистан</div>
+            </div>
+          </div>
+          <div class="airline-card reveal">
+            <div class="airline-icon">🇰🇬</div>
+            <div>
+              <div class="airline-name">Sky KG Airlines</div>
+              <div class="airline-country">Кыргызстан</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="line" />
+    </div>
+    <!-- /main -->
+
+    <!-- ── FOOTER ── -->
+    <footer>
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">✈ АЭРОПОРТЫ <span>КЫРГЫЗСТАНА</span></div>
+          <div class="footer-copy">
+            © 2026 · ОАО «Аэропорты Кыргызстана» · airport.kg · info@airport.kg
+          </div>
+        </div>
+        <div class="footer-meta">
+          🇰🇬 Кыргызская Республика<br />
+          GMT+6 · КОД ИКАО: UAF / UCF
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Filter
+      function filterAirports(type, btn) {
+        document
+          .querySelectorAll(".fbtn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".airport-card").forEach((card) => {
+          if (type === "all") {
+            card.style.display = "";
+          } else {
+            card.style.display = card.dataset.type === type ? "" : "none";
+          }
+        });
+      }
+
+      // Scroll reveal
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
